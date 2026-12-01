@@ -276,7 +276,7 @@ We know the features, the variants and the components. Now they have to run on a
 
 ---
 
-### The decision
+### First prototype
 
 <div class="stage">
 <!-- Centres the content in the stage. -->
@@ -344,25 +344,19 @@ A Zephyr application is a small folder. The pattern for every environment today:
 ├── <span class="hl">Kconfig</span>
 ├── prj.conf
 └── src/</div>
-<div class="code abs" style="left:320px; top:20px; width:400px; font-size:16px;"><span class="f blk">app/Kconfig</span><span class="fragment hl-current blk">menu "Features"
-    config BLINKING
-        bool "Blinking"
-    config MANUAL_DIMMING
-        bool "Manual dimming"
-    choice
-        prompt "Color"
-        config COLOR_GREEN
-            bool "green"
-        config COLOR_PURPLE
-            bool "purple"
-    endchoice
-endmenu</span><span class="fragment hl-current blk">source "Kconfig.zephyr"</span></div>
+<div class="code abs" style="left:320px; top:20px; width:400px; font-size:16px;"><span class="f blk">app/Kconfig</span><span class="fragment hl-current blk"><span class="blk">menu "Features"</span><span class="fragment hl-current blk">    config BLINKING
+        bool "Blinking"</span><span class="fragment hl-current blk">    config MANUAL_DIMMING
+        bool "Manual dimming"</span><span class="blk">    choice
+        prompt "Color"</span><span class="fragment hl-current blk">        config COLOR_GREEN
+            bool "green"</span><span class="fragment hl-current blk">        config COLOR_PURPLE
+            bool "purple"</span><span class="blk">    endchoice
+endmenu</span></span><span class="fragment hl-current blk">source "Kconfig.zephyr"</span></div>
 </div>
 </div>
 
 Note:
 
-The feature model is Kconfig: blinking and dimming as booleans, the color as a choice. Click 2: the last line pulls in all of Zephyr's own options.
+The feature model is Kconfig. Click 1: the features menu. Clicks 2 to 5: blinking and dimming as booleans, then green and purple as the two options of the color choice. Click 6: the last line pulls in all of Zephyr's own options.
 
 ---
 
@@ -451,22 +445,17 @@ The build generates a header for the C code and a .config for CMake, so code and
 ├── prj_disco.conf
 ├── prj_sleep.conf
 └── src/</div>
-<div class="code abs" style="left:320px; top:20px; width:520px; font-size:16px;"><span class="f">app/CMakeLists.txt</span>
-<span class="f">cmake_minimum_required(VERSION 3.20.0)</span>
-<span class="f">find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})</span>
-<span class="f">project(spled)</span>
-target_sources(app PRIVATE
+<div class="code abs" style="left:320px; top:20px; width:520px; font-size:16px;"><span class="f blk">app/CMakeLists.txt</span><span class="f blk">cmake_minimum_required(VERSION 3.20.0)</span><span class="f blk">find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})</span><span class="f blk">project(spled)</span><span class="fragment hl-current blk">target_sources(app PRIVATE
     src/light_controller.c
     src/power_button.c
-    src/power_signal_processing.c)
-target_sources_ifdef(CONFIG_MANUAL_DIMMING
-    app PRIVATE src/brightness_controller.c)</div>
+    src/power_signal_processing.c)</span><span class="fragment hl-current blk">target_sources_ifdef(CONFIG_MANUAL_DIMMING
+    app PRIVATE src/brightness_controller.c)</span></div>
 </div>
 </div>
 
 Note:
 
-The component model is CMakeLists.txt: a list of source files, some taken only for a feature.
+The component model is CMakeLists.txt. Click 1: target_sources lists the source files every variant gets. Click 2: target_sources_ifdef takes a file only when its feature is selected.
 
 ---
 
@@ -499,10 +488,9 @@ Zephyr: feature model yes, variant model partly, component model no. CMake knows
 <div class="abs" style="left:0; top:22px; width:880px;">
 <div class="layer abs app-layer" style="left:40px; top:20px;">Application: SPLed components</div>
 <div class="chip-test abs fragment" style="left:600px; top:28px;" data-fragment-index="1">+ ztest unit tests</div>
-<div class="zbox abs" style="left:40px; top:96px;">Zephyr RTOS<div class="zrow"><span class="zk">Subsystems</span><span class="chip">Shell</span><span class="chip">Logging</span></div><div class="zrow"><span class="zk">Device drivers</span><span class="chip">GPIO</span><span class="chip">LED strip (WS2812)</span></div><div class="zrow"><span class="zk">Kernel</span><span class="chip">Threads</span><span class="chip">Timers</span></div></div>
+<div class="zbox abs" style="left:40px; top:96px;">Zephyr<div class="zrow"><span class="zk">Subsystems</span><span class="chip">Shell</span><span class="chip">Logging</span></div><div class="zrow"><span class="zk">Device drivers</span><span class="chip">GPIO</span><span class="chip">LED strip (WS2812)</span></div><div class="zrow"><span class="zk">Kernel</span><span class="chip">Threads</span><span class="chip">Timers</span></div></div>
 <div class="layer abs board fragment fade-out" style="left:40px; top:290px;" data-fragment-index="0">ESP32-H2 dev board</div>
 <div class="layer abs host fragment" style="left:40px; top:290px;" data-fragment-index="0">native_sim on the host PC</div>
-<div class="verdict abs fragment" style="left:40px; top:370px;" data-fragment-index="1">Bugs are reproduced in unit tests on the host, not on the board.</div>
 </div>
 </div>
 
@@ -533,7 +521,7 @@ The business unit builds the series product: same features and variants, a diffe
 
 ---
 
-### The decision
+### First series product
 
 <div class="stage">
 <!-- Centres the content in the stage. -->
@@ -601,25 +589,19 @@ The spl-core project is also a small folder. Same three questions.
 ├── <span class="hl">KConfig</span>
 ├── variants/
 └── components/</div>
-<div class="code abs" style="left:320px; top:20px; width:440px; font-size:16px;"><span class="f blk">KConfig</span><span class="blk">mainmenu "SPLed"</span><span class="fragment hl-current blk">source "$(SPL_CORE_DIR)/config/KConfig"</span><span class="fragment hl-current blk">menu "Features"
-    config BLINKING
-        bool "Blinking"
-    config MANUAL_DIMMING
-        bool "Manual dimming"
-    choice
-        prompt "Color"
-        config COLOR_GREEN
-            bool "green"
-        config COLOR_PURPLE
-            bool "purple"
-    endchoice
-endmenu</span></div>
+<div class="code abs" style="left:320px; top:20px; width:440px; font-size:16px;"><span class="f blk">KConfig</span><span class="blk">mainmenu "SPLed"</span><span class="fragment hl-current blk"><span class="blk">menu "Features"</span><span class="fragment hl-current blk">    config BLINKING
+        bool "Blinking"</span><span class="fragment hl-current blk">    config MANUAL_DIMMING
+        bool "Manual dimming"</span><span class="blk">    choice
+        prompt "Color"</span><span class="fragment hl-current blk">        config COLOR_GREEN
+            bool "green"</span><span class="fragment hl-current blk">        config COLOR_PURPLE
+            bool "purple"</span><span class="blk">    endchoice
+endmenu</span></span><span class="fragment hl-current blk">source "$(SPL_CORE_DIR)/config/KConfig"</span></div>
 </div>
 </div>
 
 Note:
 
-The feature model is Kconfig again, with the same features as in Zephyr.
+The feature model is Kconfig again, with the same features as in Zephyr, one click each. The last click: the source line pulls in spl-core's own options.
 
 ---
 
@@ -790,7 +772,6 @@ From the outside, the application is one block.
 <div class="layer abs board ghost" style="left:0; top:286px; width:400px;" data-id="m-dev">Dev board</div>
 <div class="layer abs autosar" style="left:460px; top:220px; width:400px;" data-id="m-autosar">AUTOSAR + RTE</div>
 <div class="layer abs board series" style="left:460px; top:286px; width:400px;" data-id="m-series">Series board, in-house</div>
-<div class="verdict abs" style="left:460px; top:360px;">Just move it over.</div>
 </div>
 
 Note:
@@ -921,7 +902,7 @@ What if we designed such an environment?
 
 ---
 
-### The question
+### One variant, three platforms
 
 <div class="stage">
 <!-- Centres the content in the stage. -->
@@ -1116,7 +1097,7 @@ A variant in yanga.yaml: name, description, components and feature selection. On
 │   ├── <span class="hl">yanga.yaml</span>
 │   └── light_controller/
 └── platforms/</div>
-<div class="code abs" style="left:320px; top:20px; width:520px; font-size:16px;"><span class="f blk">components/yanga.yaml (abridged)</span><span class="blk">components:
+<div class="code abs" style="left:320px; top:20px; width:520px; font-size:16px;"><span class="f blk">components/yanga.yaml</span><span class="blk">components:
 - name: light_controller</span><span class="fragment hl-current blk">  docs:
   - doc/index.md</span><span class="fragment hl-current blk">  sources:
   - src/light_controller.c</span><span class="fragment hl-current blk">  testing:
@@ -1138,45 +1119,43 @@ A component in yanga.yaml: docs, sources, tests and required components. The gen
 <div class="abs" style="left:0; top:34px; width:880px;">
 <div class="pipe abs fragment" style="left:0px; top:0;" data-fragment-index="0">
 <div class="col-head" style="width:270px;">zephyr<small>prototype</small></div>
-<div class="pstep">Install riscv64-zephyr-elf</div>
-<div class="pstep">Fetch Zephyr and its modules: west</div>
-<div class="pstep">Generate the feature header</div>
-<div class="pstep">Generate CMake for the variant</div>
-<div class="pstep build">west build</div>
+<div class="pstep fragment hl-current" data-fragment-index="3">Install riscv64-zephyr-elf</div>
+<div class="pstep fragment hl-current" data-fragment-index="4">Fetch Zephyr and the HAL</div>
+<div class="pstep fragment hl-current" data-fragment-index="5">Generate the feature header</div>
+<div class="pstep build fragment hl-current" data-fragment-index="6">west build</div>
 </div>
 <div class="pipe abs fragment" style="left:305px; top:0;" data-fragment-index="1">
 <div class="col-head" style="width:270px;">autosar<small>series product</small></div>
-<div class="pstep">Install the compiler</div>
-<div class="pstep">Fetch BSW and MCAL</div>
-<div class="pstep">Configure the BSW: ARXML</div>
-<div class="pstep">Generate RTE and BSW code</div>
-<div class="pstep">Generate the feature header</div>
-<div class="pstep build">Build</div>
+<div class="pstep fragment hl-current" data-fragment-index="3">Install the compiler</div>
+<div class="pstep fragment hl-current" data-fragment-index="4">Fetch BSW and MCAL</div>
+<div class="pstep fragment hl-current" data-fragment-index="5">Generate RTE and BSW code</div>
+<div class="pstep fragment hl-current" data-fragment-index="5">Generate the feature header</div>
+<div class="pstep build fragment hl-current" data-fragment-index="6">Build</div>
 </div>
 <div class="pipe abs fragment" style="left:610px; top:0;" data-fragment-index="2">
 <div class="col-head" style="width:270px;">gtest<small>unit tests</small></div>
-<div class="pstep">Install gcc</div>
-<div class="pstep">Fetch GoogleTest</div>
-<div class="pstep">Generate the feature header</div>
-<div class="pstep">Generate the tests and mocks</div>
-<div class="pstep build">Build and run the tests</div>
+<div class="pstep fragment hl-current" data-fragment-index="3">Install gcc</div>
+<div class="pstep fragment hl-current" data-fragment-index="4">Fetch GoogleTest</div>
+<div class="pstep fragment hl-current" data-fragment-index="5">Generate the feature header</div>
+<div class="pstep fragment hl-current" data-fragment-index="5">Generate the mocks</div>
+<div class="pstep build fragment hl-current" data-fragment-index="6">Build and run the tests</div>
 </div>
-<div class="verdict abs fragment" style="left:0; top:365px;" data-fragment-index="3">A platform brings its own tools and its own components.</div>
+<div class="verdict abs fragment" style="left:0; top:326px;" data-fragment-index="7">A platform brings its own tools and its own components.</div>
 </div>
 </div>
 
 Note:
 
-Every platform builds its own way. One column per click. The platform knows how to build a variant; the variant does not care.
+Every platform builds its own way. One column per click. Then one click per stage: install, fetch, generate, build. Every platform goes through the same four stages, only the tools differ. For AUTOSAR, generating the RTE and BSW code includes the BSW configuration in ARXML. The platform knows how to build a variant; the variant does not care.
 
 ---
 
-### Where is the platform model?
+### Platform model
 
 <div class="stage">
 <!-- Centres the content in the stage. -->
 <div class="abs" style="left:0; top:82px; width:880px;">
-<div class="code abs" style="left:60px; top:0; width:720px; font-size:15px;"><span class="f blk">platforms/zephyr/yanga.yaml (abridged)</span><span class="blk">platforms:
+<div class="code abs" style="left:60px; top:0; width:720px; font-size:15px;"><span class="f blk">platforms/zephyr/yanga.yaml</span><span class="blk">platforms:
 - name: zephyr_esp32h2
   description: Zephyr on the ESP32-H2 devkit</span><span class="fragment hl-current blk">  components: [platform_types, zephyr_adapters, zephyr_led_ws2812]</span><span class="fragment hl-current blk">  configs:
   - id: poks
@@ -1303,6 +1282,20 @@ Note:
 Note:
 
 Take a photo and check your own development environment against this list. The article has the details.
+
+---
+
+### Try it yourself
+
+<div class="qr-links">
+<a href="https://github.com/avengineers/SPLed"><img src="../images/qr_link_spled.png" alt="QR code of spled"><b>spled</b><span>on spl-core</span></a>
+<a href="https://github.com/cuinixam/spledz"><img src="../images/qr_link_spledz.png" alt="QR code of spledz"><b>spledz</b><span>on plain Zephyr</span></a>
+<a href="https://github.com/yanga-project/spledy"><img src="../images/qr_link_spledy.png" alt="QR code of spledy"><b>spledy</b><span>on yanga</span></a>
+</div>
+
+Note:
+
+The same product line in three setups, all open source. Scan the codes, clone one and run the build on your own machine.
 
 ---
 

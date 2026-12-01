@@ -819,8 +819,16 @@
 /* Highlighted only while it is the current step. */
 .reveal .slides section .fragment.hl-current { opacity: 1; visibility: inherit; }
 .reveal .slides section .fragment.hl-current.current-fragment {
-    background: var(--accent-soft);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
     border-radius: 3px;
+}
+
+/* In code, the highlighter is a frame, not a fill. */
+.reveal .slides section .code .fragment.mark.c-common { background: none; }
+.reveal .slides section .code .fragment.mark.c-common.visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 /* --- Separation of concerns: wishes to components ----------------------- */
@@ -906,4 +914,30 @@ html.reveal-print .reveal .slides section .fragment.fade-out {
 
 .reveal .slides > section:first-child .ese-logos img {
     height: 130px;
+}
+
+/* Links as QR codes, each with its name and what it is. */
+.reveal .qr-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.2em;
+    font-size: 0.5em;
+}
+
+.reveal .qr-links a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--r-main-color);
+}
+
+.reveal .qr-links img {
+    width: 220px;
+    margin: 0 0 0.4em;
+    padding: 8px;
+    background: #fff;
+}
+
+.reveal .qr-links span {
+    color: var(--muted);
 }
