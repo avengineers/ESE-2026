@@ -95,7 +95,9 @@ Here is what you can expect. [Click.]
 <div class="box fragment" data-fragment-index="5"><span class="icon">🕵️</span><b>Traceability</b>spreadsheet<span class="who">someone, before the audit</span></div>
 </div>
 
-Each tool is good at its job. People hold the chain together. <!-- .element: class="fragment" data-fragment-index="6" data-notes="Each of these tools is good at its job. None of them is the problem. The problem is the chain between them. And today, people hold that chain together." -->
+Each tool is good at its job. <!-- .element: class="fragment" data-fragment-index="6" data-notes="Each of these tools is good at its job. None of them is the problem. [Click.]" -->
+
+People hold the chain together. <!-- .element: class="fragment" data-fragment-index="7" data-notes="The problem is the chain between them. And today, people hold that chain together." -->
 
 Note:
 
@@ -108,15 +110,15 @@ Let's start where every project starts: with the requirements. They sit in a req
 ### A requirement changes
 
 <div class="chain">
-<div class="box fragment" data-fragment-index="1" data-notes="The customer sends the requirements. The requirements engineer writes them down and releases them: version one. [Click.]"><span class="icon">🧑‍💼</span><b>Requirements</b><span class="status fragment custom to-changed" data-fragment-index="7" data-notes="Then, one Monday morning, an e-mail arrives from the customer. A small change: the light must use a different colour. The requirement is now version two. [Click.]"><span class="old">v1</span><span class="new">v2</span></span></div>
+<div class="box fragment" data-fragment-index="1" data-notes="The customer sends the requirements. One of them says: the light shines warm white. The requirements engineer writes them down and releases them: version one. [Click.]"><span class="icon">🧑‍💼</span><b>Requirements</b><span class="status fragment custom to-changed" data-fragment-index="7" data-notes="Then, one Monday morning, an e-mail arrives from the customer. A small change: warm white is not enough, the user must be able to choose any colour. The requirement is now version two. [Click.]"><span class="old">v1</span><span class="new">v2</span></span></div>
 <div class="arrow fragment" data-fragment-index="2" data-notes="The architect reads them and builds the architecture on top: which components we need, and how they talk to each other. Also version one. [Click.]">→</div>
 <div class="box fragment" data-fragment-index="2"><span class="icon">👷</span><b>Architecture</b><span class="status fragment custom to-changed" data-fragment-index="8" data-notes="The architect reads the e-mail, updates the architecture and sends it on. Version two. [Click.]"><span class="old">v1</span><span class="new">v2</span></span></div>
 <div class="arrow fragment" data-fragment-index="3" data-notes="The designer takes the architecture and writes the detailed design: how each component works inside. Version one. [Click.]">→</div>
-<div class="box fragment" data-fragment-index="3"><span class="icon"><span class="here">🧑‍🎨</span><span class="away">🏖️</span></span><b>Design</b><span class="status fragment custom to-stale" data-fragment-index="11" data-notes="But there is one person we forgot. The designer was on holiday that week. Nobody sent them the e-mail, and nobody updated the design. It still says version one, and it no longer matches the code. [Pause.] And look at the end of the chain: the traceability is still green. [Click.]">v1</span></div>
+<div class="box fragment" data-fragment-index="3"><span class="icon"><span class="here">🧑‍🎨</span><span class="away">🏖️</span></span><b>Design</b><span class="status fragment custom to-stale" data-fragment-index="11" data-notes="But there is one person we forgot. The designer was on holiday that week, on a beach, with no laptop. The e-mail waits unread in the inbox, and nobody updates the design. It still says version one, and it no longer matches the code. [Pause.] And look at the end of the chain: the traceability is still green. [Click.]">v1</span></div>
 <div class="arrow fragment" data-fragment-index="4" data-notes="The developer implements that design. The code matches it. [Click.]"><span class="cross-mark fragment custom to-stale" data-fragment-index="11">→</span></div>
 <div class="box fragment" data-fragment-index="4"><span class="icon">🧑‍💻</span><b>Code</b><span class="status fragment custom to-changed" data-fragment-index="9" data-notes="The developer gets a ticket, changes the code, and the build passes. [Click.]"><span class="old">v1</span><span class="new">v2</span></span><span class="status ok fragment" data-fragment-index="9">build ✓</span></div>
 <div class="arrow fragment" data-fragment-index="5" data-notes="The tester writes the tests against it, and they pass. [Click.]">→</div>
-<div class="box fragment" data-fragment-index="5"><span class="icon">🧑‍🔬</span><b>Tests</b><span class="status fragment custom to-changed" data-fragment-index="10" data-notes="The tester updates the tests. They pass too. Everyone is happy. [Click.]"><span class="old">v1</span><span class="new">v2</span></span><span class="status ok fragment" data-fragment-index="10">pass ✓</span></div>
+<div class="box fragment" data-fragment-index="5"><span class="icon">🧑‍🔬</span><b>Tests</b><span class="status fragment custom to-changed" data-fragment-index="10" data-notes="The tester updates the tests. They pass too. And the traceability? Still green. Everyone is happy. [Click.]"><span class="old">v1</span><span class="new">v2</span></span><span class="status ok fragment" data-fragment-index="10">pass ✓</span></div>
 <div class="arrow fragment" data-fragment-index="6" data-notes="Before the review, someone checks the chain and fills in the traceability. Everything is green. Everyone has done their job. [Pause.] Remember this picture. [Click.]">→</div>
 <div class="box fragment" data-fragment-index="6"><span class="icon">🕵️</span><b>Traceability</b><span class="status ok">green ✓</span></div>
 </div>
@@ -150,39 +152,43 @@ So what happens when one person in the chain misses a single step? Let me tell y
 
 Note:
 
-So what do we do about it? Engineering as Code.
+So how do we catch a missing link like this one, before the merge and not in the audit? Our answer: Engineering as Code.
 
 ---
 
 ### Engineering as Code
 
-All engineering artifacts live in the repository, beside the code. <!-- .element: class="small" -->
+All engineering artifacts live in the repository, beside the code. <!-- .element: class="small fragment" data-notes="We move the engineering artifacts into the repository, beside the code they describe. [Click.]" -->
 
 <div hidden>
-<span class="fragment" data-notes="We move the engineering artifacts into the repository, beside the code they describe. [Click.]"></span>
-<span class="fragment" data-notes="The name comes from infrastructure as code and documentation as code: the same move, for servers and for manuals. In practice, that means three things. [Click.]"></span>
+<span class="fragment" data-notes="You may know infrastructure as code, or documentation as code. They keep servers and manuals as text in a repository. We do the same for engineering. In practice, that means three things. [Click.]"></span>
 </div>
 
 - Artifacts are text <!-- .element: class="fragment" data-notes="First: the artifacts are text. So they are versioned, diffed and reviewed like code. [Click.]" -->
-- Links are data <!-- .element: class="fragment" data-notes="Second: links are data. Each artifact has an identifier and names what it depends on. A link is no longer a sentence somebody has to notice. [Click.]" -->
+- Links are data <!-- .element: class="fragment" data-notes="Second: links are data. Each artifact has an identifier and names what it depends on. So the link is not hidden in a sentence anymore. A tool can read it. [Click.]" -->
 - The build resolves the links <!-- .element: class="fragment" data-notes="Third, and most important: the build resolves the links. The evidence comes out of the same command that compiles the software. Every time, not from a person before a review." -->
 
 Note:
 
-[Part 2, the idea: about 3 minutes, two slides. The first two clicks change only the notes.]
+[Part 2, the idea: about 3 minutes, two slides. The first click shows the line under the title. The second click changes only the notes.]
 
-Our answer: if no tool owns the relationship, we make it something a tool can own. That is the whole idea. [Click.]
+If no tool owns the relationship, we make it something a tool can own. That is the whole idea. [Click.]
 
 ---
 
 ### A sentence is not a link
 
 <div hidden>
-<span class="fragment" data-notes="[Point at the prose box.] Here a design document says in its text: the color of the light is an RGB value, to meet requirement 43. A reader learns something. The build learns nothing, because a sentence is prose. [Click.]"></span>
+<span class="fragment" data-notes="[React if needed:]
+• Teammate's hand up: That's my team. You don't count.
+• Other hands up: Great. Let's compare notes after the talk.
+• Many hands up: Then this slide is quick.
+• No hands: Then the next 10 minutes are for you.
+[Then:] That is the difference. [Click.]"></span>
 </div>
 
 <div class="versus">
-<div class="box">
+<div class="box fragment" data-notes="Here a design document says in its text: the color of the light is an RGB value, to meet requirement 43. A reader learns something. The build learns nothing, because a sentence is prose. [Click.]">
 <b>Prose</b>
 <p>"The color of the light is specified as an RGB value to meet requirement 43."</p>
 <p class="caption">A reader learns something.</p>
@@ -201,24 +207,15 @@ The color of the light is specified as an RGB value.
 
 <div hidden>
 <span class="fragment" data-notes="Which requirements have no test? [Pause.] [Click.]"></span>
-<span class="fragment" data-notes="Which specifications does nothing implement? [Pause.] [Click.]"></span>
-<span class="fragment" data-notes="Which results belong to this variant? [Pause.] The build answers them for the whole repository, every time."></span>
+<span class="fragment" data-notes="Which specifications have no code? [Pause.] [Click.]"></span>
+<span class="fragment" data-notes="Which test results belong to which product? [Pause.] Nobody can answer these questions by reading documents. The build can: for the whole repository, every time."></span>
 </div>
 
 Note:
 
-[Hands up. The first click changes only the notes.]
+[Hands up first, while the slide shows only the title. The first click changes only the notes. The second click shows the prose box.]
 
-Who keeps documentation in the repository already? [Pause.] Good. Now keep it up if your build can tell you which requirement has no test. [Pause.]
-
-[React if needed:]
-
-- Teammate's hand up: That's my team. You don't count.
-- Other hands up: Great. Let's compare notes after the talk.
-- Many hands up: Then this slide is quick.
-- No hands: Then the next 10 minutes are for you.
-
-That is the difference. [Click.]
+Who keeps documentation in the repository already? [Pause.] Good. Now keep it up if your build can tell you which requirement has no test. [Pause.] [Click.]
 
 ---
 
@@ -237,7 +234,7 @@ That is the difference. [Click.]
 
 Note:
 
-Now let's see it in practice: one repository, one chain. We show it in SPLed.
+Now let's see it in practice: one repository, one chain.
 
 ---
 
