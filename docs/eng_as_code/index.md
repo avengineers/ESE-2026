@@ -316,9 +316,9 @@ This is the SPLed repository. At the top, the product-level artifacts: customer 
 <div class="box req fragment custom" data-fragment-index="1" data-notes="It starts with the requirement. [Click.]"><b>Requirement</b><code>REQ_43</code></div>
 <div class="box arch fragment custom" data-fragment-index="2"><b>Architecture</b><code>SWARCH_001</code></div>
 <div class="box spec fragment custom" data-fragment-index="3"><b>Specification</b><code>SWDD_LC-102</code></div>
-<div class="box test fragment custom" data-fragment-index="4"><b>Test</b><code>TS_LC-001</code></div>
-<div class="box result fragment custom" data-fragment-index="5"><b>Test result</b><span class="fragment custom flip" data-fragment-index="7" data-notes="The build runs the test again, and now it passes. [Click.]"><span class="before stale">fails ✗</span><span class="after ok">passes ✓</span></span></div>
-<div class="box impl fragment custom" data-fragment-index="6"><b>Implementation</b><code>SWIMPL_LC-003</code></div>
+<div class="box test fragment custom" data-fragment-index="4"><b>🧑‍💻 Test</b><code>TS_LC-001</code></div>
+<div class="box result fragment custom" data-fragment-index="5"><b>⚙️ Test result</b><span class="fragment custom flip" data-fragment-index="7" data-notes="The build runs the test again, and now it passes. [Click.]"><span class="before stale">fails ✗</span><span class="after ok">passes ✓</span></span></div>
+<div class="box impl fragment custom" data-fragment-index="6"><b>🧑‍💻 Implementation</b><code>SWIMPL_LC-003</code></div>
 </div>
 <div class="small">
 
