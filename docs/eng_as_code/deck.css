@@ -681,3 +681,50 @@ html.print-pdf .reveal pre.tree tr {
     font-weight: bold;
     color: var(--r-link-color);
 }
+
+/* "A requirement changes": the boxes first appear one by one at v1, so the
+ * change of state sits on an element inside the box, not on the box. */
+.reveal .box:has(> .to-changed.visible) {
+    border-color: var(--changed);
+}
+
+.reveal .box:has(> .to-stale.visible) {
+    border-color: var(--stale);
+}
+
+.reveal .status.to-stale.visible,
+.reveal .cross-mark.to-stale.visible {
+    color: var(--stale);
+}
+
+.reveal .cross-mark {
+    position: relative;
+    display: inline-block;
+}
+
+.reveal .cross-mark.visible::after {
+    content: "↯";
+    position: absolute;
+    left: 50%;
+    bottom: 75%;
+    transform: translateX(-50%);
+    font-size: 0.8em;
+    color: var(--stale);
+}
+
+/* An emoji above the name of a box. */
+.reveal .box .icon {
+    display: block;
+    font-size: 1.3em;
+    line-height: 1.2;
+}
+
+/* The designer goes on holiday when the design goes stale. */
+.reveal .box .icon .away,
+.reveal .box:has(> .to-stale.visible) .icon .here {
+    display: none;
+}
+
+.reveal .box:has(> .to-stale.visible) .icon .away {
+    display: inline;
+}
