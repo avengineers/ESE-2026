@@ -21,7 +21,7 @@ Note:
 
 [Text in square brackets is for you. Plain text is what you say. On this slide, clicks change only the notes.]
 
-[Pause after "best for last".] Welcome. The organisers put us last. We choose to believe they saved the best for last. Please don't check that claim. We have no traceability for it. [Click.]
+[Pause after "retire".] Hello everyone, and thanks for being here. We make you one promise: before this talk ends, a traceability spreadsheet will retire. [Click.]
 
 ---
 
@@ -82,17 +82,17 @@ Here is what you can expect. [Click.]
 ### Between the tools
 
 <div class="chain">
-<div class="box"><b>Requirements</b>requirements tool<span class="who">requirements engineer</span></div>
+<div class="box"><span class="icon">🧑‍💼</span><b>Requirements</b>requirements tool<span class="who">requirements engineer</span></div>
 <div class="arrow fragment" data-fragment-index="1" data-notes="From the requirements, the architect builds the architecture, in a second tool. Its pictures end up copied into discussions. [Click.]">→</div>
-<div class="box fragment" data-fragment-index="1"><b>Architecture</b>modeling tool<span class="who">architect</span></div>
+<div class="box fragment" data-fragment-index="1"><span class="icon">👷</span><b>Architecture</b>modeling tool<span class="who">architect</span></div>
 <div class="arrow fragment" data-fragment-index="2" data-notes="Then the design goes into a document and is handed over to the developer. [Click.]">→</div>
-<div class="box fragment" data-fragment-index="2"><b>Design</b>document<span class="who">designer</span></div>
+<div class="box fragment" data-fragment-index="2"><span class="icon">🧑‍🎨</span><b>Design</b>document<span class="who">designer</span></div>
 <div class="arrow fragment" data-fragment-index="3" data-notes="The developer writes the code. But there is no way to test it against the requirements. [Click.]">→</div>
-<div class="box fragment" data-fragment-index="3"><b>Code</b>repository<span class="who">developer</span></div>
+<div class="box fragment" data-fragment-index="3"><span class="icon">🧑‍💻</span><b>Code</b>repository<span class="who">developer</span></div>
 <div class="arrow fragment" data-fragment-index="4" data-notes="So the tester tests in yet another tool. And the results cannot be traced back to the code. [Click.]">→</div>
-<div class="box fragment" data-fragment-index="4"><b>Tests</b>test tool<span class="who">tester</span></div>
+<div class="box fragment" data-fragment-index="4"><span class="icon">🧑‍🔬</span><b>Tests</b>test tool<span class="who">tester</span></div>
 <div class="arrow fragment" data-fragment-index="5" data-notes="And at the end, before the audit, someone collects everything into a spreadsheet and says: looks okay. [Hands up.] Who has filled in a traceability spreadsheet the week before an audit? [Pause.] Keep your hand up if you enjoyed it. [Click.]">→</div>
-<div class="box fragment" data-fragment-index="5"><b>Traceability</b>spreadsheet<span class="who">someone, before the audit</span></div>
+<div class="box fragment" data-fragment-index="5"><span class="icon">🕵️</span><b>Traceability</b>spreadsheet<span class="who">someone, before the audit</span></div>
 </div>
 
 Each tool is good at its job. People hold the chain together. <!-- .element: class="fragment" data-fragment-index="6" data-notes="Each of these tools is good at its job. None of them is the problem. The problem is the chain between them. And today, people hold that chain together." -->
@@ -108,32 +108,30 @@ Let's start where every project starts: with the requirements. They sit in a req
 ### A requirement changes
 
 <div class="chain">
-<div class="box fragment custom to-changed" data-fragment-index="1" data-notes="Then, one morning, the customer sends an e-mail: a requirement changes. It is now v2. [Click.]"><b>Requirements</b><span class="status"><span class="old">v1</span><span class="new">v2</span></span></div>
-<div class="arrow">→</div>
-<div class="box fragment custom to-changed" data-fragment-index="2" data-notes="The architect reads the e-mail and updates the architecture. Also v2. [Click.]"><b>Architecture</b><span class="status"><span class="old">v1</span><span class="new">v2</span></span></div>
-<div class="arrow">→</div>
-<div class="box fragment custom to-stale" data-fragment-index="4" data-notes="But the designer was on holiday that week, and nobody told them. Nobody updates the design. It still says v1, and it no longer matches the code. [Pause.] And look: the traceability is still green. [Click.]"><b>Design</b><span class="status">v1</span></div>
-<div class="arrow fragment custom to-stale cross" data-fragment-index="4">→</div>
-<div class="box fragment custom to-changed" data-fragment-index="3" data-notes="The developer gets a ticket and changes the code and the tests. The build passes, the tests pass. Everyone is happy. [Click.]"><b>Code</b><span class="status"><span class="old">v1</span><span class="new">v2</span></span><span class="status ok">build ✓</span></div>
-<div class="arrow">→</div>
-<div class="box fragment custom to-changed" data-fragment-index="3"><b>Tests</b><span class="status"><span class="old">v1</span><span class="new">v2</span></span><span class="status ok">pass ✓</span></div>
-<div class="arrow">→</div>
-<div class="box"><b>Traceability</b><span class="status ok">green ✓</span></div>
+<div class="box fragment" data-fragment-index="1" data-notes="The customer sends the requirements. The requirements engineer writes them down and releases them: version one. [Click.]"><span class="icon">🧑‍💼</span><b>Requirements</b><span class="status fragment custom to-changed" data-fragment-index="7" data-notes="Then, one Monday morning, an e-mail arrives from the customer. A small change: the light must use a different colour. The requirement is now version two. [Click.]"><span class="old">v1</span><span class="new">v2</span></span></div>
+<div class="arrow fragment" data-fragment-index="2" data-notes="The architect reads them and builds the architecture on top: which components we need, and how they talk to each other. Also version one. [Click.]">→</div>
+<div class="box fragment" data-fragment-index="2"><span class="icon">👷</span><b>Architecture</b><span class="status fragment custom to-changed" data-fragment-index="8" data-notes="The architect reads the e-mail, updates the architecture and sends it on. Version two. [Click.]"><span class="old">v1</span><span class="new">v2</span></span></div>
+<div class="arrow fragment" data-fragment-index="3" data-notes="The designer takes the architecture and writes the detailed design: how each component works inside. Version one. [Click.]">→</div>
+<div class="box fragment" data-fragment-index="3"><span class="icon"><span class="here">🧑‍🎨</span><span class="away">🏖️</span></span><b>Design</b><span class="status fragment custom to-stale" data-fragment-index="11" data-notes="But there is one person we forgot. The designer was on holiday that week. Nobody sent them the e-mail, and nobody updated the design. It still says version one, and it no longer matches the code. [Pause.] And look at the end of the chain: the traceability is still green. [Click.]">v1</span></div>
+<div class="arrow fragment" data-fragment-index="4" data-notes="The developer implements that design. The code matches it. [Click.]"><span class="cross-mark fragment custom to-stale" data-fragment-index="11">→</span></div>
+<div class="box fragment" data-fragment-index="4"><span class="icon">🧑‍💻</span><b>Code</b><span class="status fragment custom to-changed" data-fragment-index="9" data-notes="The developer gets a ticket, changes the code, and the build passes. [Click.]"><span class="old">v1</span><span class="new">v2</span></span><span class="status ok fragment" data-fragment-index="9">build ✓</span></div>
+<div class="arrow fragment" data-fragment-index="5" data-notes="The tester writes the tests against it, and they pass. [Click.]">→</div>
+<div class="box fragment" data-fragment-index="5"><span class="icon">🧑‍🔬</span><b>Tests</b><span class="status fragment custom to-changed" data-fragment-index="10" data-notes="The tester updates the tests. They pass too. Everyone is happy. [Click.]"><span class="old">v1</span><span class="new">v2</span></span><span class="status ok fragment" data-fragment-index="10">pass ✓</span></div>
+<div class="arrow fragment" data-fragment-index="6" data-notes="Before the review, someone checks the chain and fills in the traceability. Everything is green. Everyone has done their job. [Pause.] Remember this picture. [Click.]">→</div>
+<div class="box fragment" data-fragment-index="6"><span class="icon">🕵️</span><b>Traceability</b><span class="status ok">green ✓</span></div>
 </div>
 
-Every handoff is a copy. <!-- .element: class="fragment statement" data-fragment-index="5" data-notes="How can that happen? Nobody did anything wrong. Every handoff is a copy. A copy is correct on the day it is made. After that, it is just a claim about someone else's document. The developer works against the design they were given, not the design as it is today. [Click.]" -->
+Every handoff is a copy. <!-- .element: class="fragment statement" data-fragment-index="12" data-notes="How can that happen? Nobody did anything wrong. Every handoff is a copy. A copy is correct on the day it is made. After that, it is just a claim about someone else's document. The developer works against the design they were given, not the design as it is today. [Click.]" -->
 
-The defect lives between two documents. <!-- .element: class="fragment statement" data-fragment-index="6" data-notes="So the defect lives between two documents. The requirement and the design are reviewed by different people, in different systems. Nobody sees both changes at once. [Click.]" -->
+The defect lives between two documents. <!-- .element: class="fragment statement" data-fragment-index="13" data-notes="So the defect lives between two documents. The requirement and the design are reviewed by different people, in different systems. Nobody sees both changes at once. [Click.]" -->
 
-No tool owns that relationship. <!-- .element: class="fragment statement" data-fragment-index="7" data-notes="And no tool owns that relationship. [Pause.] This is the problem the rest of the talk solves." -->
+No tool owns that relationship. <!-- .element: class="fragment statement" data-fragment-index="14" data-notes="And no tool owns that relationship. [Pause.] This is the problem the rest of the talk solves." -->
 
 Note:
 
-[Tell it as a story, one click per step.]
+[Tell it as a story, one click per step. First the boxes appear one by one at v1, then the change runs through them.]
 
-People hold the chain together. So what happens when one of them misses a single step? Let me tell you a short story.
-
-Picture a project in good shape. Requirements, architecture, design, code and tests: all at v1, all in sync. Everyone has done their job. [Click.]
+So what happens when one person in the chain misses a single step? Let me tell you a short story. It starts on a good day, in a project in good shape. [Click.]
 
 ---
 
@@ -383,7 +381,7 @@ Three rows of the traceability matrix, Disco variant <!-- .element: class="capti
 
 <div hidden>
 <span class="fragment" data-notes="[Point at REQ_43.] This table is part of that report. Here is REQ_43, with the specification and the implementation from the previous slides. Nobody filled in this table. The build made it. [Click.]"></span>
-<span class="fragment" data-notes="[Joke. Pause first.] Remember the spreadsheet from the beginning? It just retired. My favourite kind of document: the one nobody had to write. [Click.]"></span>
+<span class="fragment" data-notes="[Joke. Pause first.] Remember the spreadsheet from the beginning? As promised, it just retired. My favourite kind of document: the one nobody had to write. [Click.]"></span>
 <span class="fragment" data-notes="And the same command runs on every developer's machine. So the report exists before the push, not only on the build server."></span>
 </div>
 
