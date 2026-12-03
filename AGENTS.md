@@ -52,6 +52,8 @@ ESE-2026/
 ├── css/
 │   ├── marquardt.css          the theme
 │   └── custom.css             shared styles, including the common slides
+├── js/
+│   └── notes-only-steps.js    clicks that change only the speaker notes
 ├── reveal.js/                 submodule: upstream reveal.js, pinned to 6.0.2
 └── scripts/
     ├── postCreate.sh          sets up the dev container after it is created
@@ -94,6 +96,15 @@ deck has three files, each loaded by its own `<section>` in `index.html`:
   `data-notes` from a section it loads from a file, so a script in `index.html` copies
   `data-speaker-notes` into `data-notes`.
 - `index.md` holds the rest of the deck.
+
+## Notes-only steps
+
+A step that changes only the speaker notes is a `.fragment` with `data-notes` inside a
+`<div hidden>`. `js/notes-only-steps.js` keeps such a step a fragment only while the speaker
+view is open. Without the speaker view, one click goes to the next slide.
+
+- Load `js/notes-only-steps.js` in the `index.html` of each deck that has such steps.
+- Put a notes-only step inside a `[hidden]` element. The script finds it there.
 
 ## The theme
 
